@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="منصة لمتابعة التضخم والمؤشرات الاقتصادية في مصر وتحليل تغير الأسعار والتوقعات السنوية.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="مؤشر مصر">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <title>مؤشر مصر للتضخم | Egypt Inflation Monitor</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#0a101c;--bg-soft:#101a2a;--panel:#111d2d;--panel-2:#142236;--border:#24364c;--text:#edf3fa;--muted:#9aaabd;--subtle:#6f8299;--teal:#53d5c2;--teal-dark:#1a847f;--gold:#e5bd74;--red:#ff858d;--green:#67d7a6;--shadow:0 14px 42px rgba(0,0,0,.17);--radius:17px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo','IBM Plex Sans Arabic',system-ui,sans-serif;font-size:14px;line-height:1.65}button,input,select{font:inherit}button{cursor:pointer}a{color:var(--teal);text-decoration:none}a:hover{opacity:.85}.app-shell{min-height:100vh;display:flex}.sidebar{width:248px;position:fixed;inset:0 0 0 auto;background:#0d1726;border-left:1px solid #1f2d40;padding:25px 17px 20px;display:flex;flex-direction:column;z-index:30}.brand{display:flex;align-items:center;gap:12px;color:var(--text);padding:0 8px 31px}.brand-mark{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#53d5c2,#218d91);font-weight:800;color:#07151c;font-size:22px;box-shadow:0 7px 21px #2bc7ba26}.brand strong{display:block;font-size:17px;line-height:1.3}.brand small{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:1.5px;color:#778ba3;margin-top:4px;direction:ltr;text-align:right}.sidebar-label{font-size:10px;color:#63778e;font-weight:700;letter-spacing:1px;padding:0 13px 10px}.nav-list{display:grid;gap:5px}.nav-item{border:0;background:transparent;color:#9cacc0;text-align:right;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:13px;font-weight:600;transition:.18s}.nav-item:hover{color:#f2f7ff;background:#15263b}.nav-item.active{color:#d9fff9;background:linear-gradient(90deg,#152d3e,#163b43);box-shadow:inset -3px 0 var(--teal)}.nav-icon{font-size:20px;width:23px;text-align:center;color:#7e99b4}.nav-item.active .nav-icon{color:var(--teal)}.sidebar-bottom{margin-top:auto;border-top:1px solid #203048;padding:19px 5px 0}.source-mini{display:flex;align-items:center;gap:10px}.source-mini b{display:block;font-size:11px}.source-mini small{color:#7e92a9;font-size:11px;direction:ltr;display:block;text-align:right}.status-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px #53d5c21d;flex-shrink:0}.sidebar-bottom p{color:#74889f;font-size:10px;line-height:1.8;margin:14px 6px 0}.main-area{margin-right:248px;width:calc(100% - 248px);min-width:0}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 35px;border-bottom:1px solid #1e2d40;background:#0c1421d9;position:sticky;top:0;z-index:20;backdrop-filter:blur(15px)}.breadcrumb{display:flex;gap:9px;align-items:center;color:#7e91a8;font-size:12px}.breadcrumb strong{color:#dbe7f4;font-weight:600}.crumb-sep{color:#394b60}.top-actions{display:flex;align-items:center;gap:14px}.last-updated{font-size:10px;color:#8397ac}.button{border:1px solid transparent;border-radius:10px;padding:9px 14px;font-weight:700;font-size:12px;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:.16s;white-space:nowrap}.button-primary{background:var(--teal);color:#071b21}.button-primary:hover{background:#73e7d5;transform:translateY(-1px)}.button-secondary{background:#1b2b40;border-color:#2c4159;color:#d5e3f1}.button-secondary:hover{background:#243a52}.button-danger-outline{background:transparent;border-color:#78414b;color:#ffa1a7}.button-danger-outline:hover{background:#3a202a}.refresh-symbol{font-size:17px;line-height:1}.icon-button{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:6px 11px}.mobile-menu{display:none}.content-wrap{max-width:1580px;margin:0 auto;padding:30px 35px 20px}.view{display:none;animation:fadein .23s ease}.view.active{display:block}@keyframes fadein{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}.welcome-row{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:22px}.eyebrow{display:flex;align-items:center;gap:8px;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.3px;margin-bottom:7px}.eyebrow-line{width:21px;height:2px;background:var(--teal);display:inline-block;border-radius:3px}h1{font-size:30px;line-height:1.35;letter-spacing:-.7px;margin:0;font-weight:800}h2{font-size:21px;line-height:1.4;margin:0 0 5px;font-weight:800}h3{font-size:15px;line-height:1.5;margin:0;font-weight:700}.accent-text{color:var(--teal)}.page-description{color:var(--muted);font-size:12px;line-height:1.9;margin:9px 0 0;max-width:730px}.data-pill{display:flex;align-items:center;gap:9px;color:#9eb0c3;font-size:10px;background:#101f30;border:1px solid #263b50;padding:8px 12px;border-radius:30px;white-space:nowrap;margin-bottom:5px}.data-pill.error .status-dot{background:var(--red);box-shadow:0 0 0 4px #ff858d1c}.notice{display:flex;gap:12px;padding:13px 15px;border-radius:12px;margin:0 0 20px;align-items:flex-start}.notice-info{background:#102633;border:1px solid #1e4b55}.notice-warn{background:#2a2418;border:1px solid #57482a}.notice-icon{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;font-size:12px;font-weight:800;flex-shrink:0;background:#1b5559;color:#8bf5e8}.notice-warn .notice-icon{background:#514021;color:#f2cf82}.notice strong{font-size:11px;display:block}.notice p{margin:2px 0 0;color:#a8b8c9;font-size:11px;line-height:1.8}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 30px}.metric-card{min-width:0;position:relative;overflow:hidden;background:linear-gradient(150deg,#142337,#111b2a 75%);border:1px solid #263a50;border-radius:var(--radius);padding:19px 19px 17px;box-shadow:var(--shadow)}.metric-card:after{content:"";position:absolute;width:100px;height:100px;top:-68px;left:-46px;border-radius:50%;background:#53d5c20a;pointer-events:none}.metric-featured{border-color:#28605e;background:linear-gradient(145deg,#16363b,#142337 86%)}.metric-featured:before{content:"";position:absolute;left:-20px;bottom:-45px;width:180px;height:95px;border-radius:50%;border:1px solid #53d5c21a;transform:rotate(-15deg)}.metric-top,.metric-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}.metric-label{font-size:11px;color:#a3b4c7;font-weight:600}.metric-icon{height:31px;min-width:31px;padding:0 6px;display:grid;place-items:center;color:var(--teal);background:#194143;border-radius:9px;font-weight:800;font-size:14px}.muted-icon{color:#9eb1c5;background:#203146}.metric-value{font-family:'IBM Plex Sans Arabic','Cairo',sans-serif;font-size:32px;font-weight:700;line-height:1.4;margin:10px 0 8px;letter-spacing:-.5px;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}.medium-value{font-size:27px}.metric-foot{font-size:10px;color:#879bb0;justify-content:flex-start}.metric-tag{margin-right:auto;border:1px solid #2b4157;padding:2px 7px;border-radius:6px;color:#9fb4c9;font-size:9px}.metric-featured .metric-tag{color:#8fe9dc;border-color:#316b68}.metric-note{color:#75899f;font-size:10px;margin-top:9px;line-height:1.7}.mini-spark{position:absolute;left:12px;bottom:12px;opacity:.67;width:76px;height:24px}.section-heading-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:14px}.section-heading-row h2{font-size:19px}.section-heading-row p{font-size:11px;color:#8397ac;margin:3px 0 0}.text-button{display:inline-flex;gap:7px;align-items:center;border:0;background:none;color:var(--teal);font-size:11px;font-weight:700;padding:7px 0}.text-button:hover{text-decoration:underline}.panel{border:1px solid #24364b;background:linear-gradient(160deg,#121f30,#101a29);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}.chart-panel{padding:20px 22px;margin-bottom:18px}.panel-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.panel-subtitle{display:block;font-size:10px;color:#8297ad;margin-top:3px}.chart-source{color:#6f8298;font-size:9px;border:1px solid #293a4d;padding:4px 8px;border-radius:6px}.chart-box{position:relative;width:100%;height:315px;min-height:260px;direction:ltr;overflow:hidden}.chart-box-small{height:270px}.chart-loading{height:100%;display:flex;align-items:center;justify-content:center;color:#8295aa;font-size:12px;direction:rtl}.chart-loading:before{content:"";width:13px;height:13px;border:2px solid #33475e;border-top-color:var(--teal);border-radius:50%;margin-left:9px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.chart-box svg{width:100%;height:100%;display:block;overflow:visible}.chart-legend{font-size:10px;display:flex;align-items:center;gap:8px;color:#96a8bb;margin-top:9px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0}.legend-main{background:var(--teal)}.legend-forecast{background:var(--gold)}.chart-footnote{margin-right:auto;color:#687e96}.two-column-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}.overview-bottom{margin-top:19px}.insight-panel,.quick-panel{padding:20px 22px}.panel-icon{width:30px;height:30px;display:grid;place-items:center;color:var(--teal);background:#17343e;border-radius:9px;font-size:14px;font-weight:700}.insight-body{padding-top:7px;color:#adbed0;font-size:11px;line-height:1.95}.insight-body b{color:#d8e8f5;font-size:13px}.insight-body p{margin:5px 0}.quick-panel .panel-header{margin-bottom:10px}.quick-action{width:100%;border:0;border-top:1px solid #223246;background:transparent;display:flex;align-items:center;gap:12px;padding:12px 0;text-align:right;color:var(--text)}.quick-action:hover .quick-action-icon{background:#235657;color:#9ffff0}.quick-action-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#1a2f40;color:var(--teal);font-size:18px;flex-shrink:0}.quick-action span:nth-child(2){flex:1}.quick-action b{display:block;font-size:11px}.quick-action small{display:block;color:#8195aa;font-size:10px;margin-top:2px}.quick-arrow{color:#6d849c;font-size:17px}.view-heading{margin-bottom:22px}.compact-grid{margin-top:0}.compact-grid .metric-value{font-size:28px}.source-link{color:var(--teal);font-size:10px;white-space:nowrap}.chart-explain{color:#879cb1;font-size:10px;margin:12px 0 0;line-height:1.9}.table-panel{overflow:hidden;margin-bottom:18px}.table-panel>.panel-header{padding:18px 21px 8px;margin:0}.table-wrap{width:100%;overflow:auto}.table-wrap table{width:100%;border-collapse:collapse;text-align:right;font-size:11px;min-width:620px}.table-wrap th{background:#101a29;color:#71879f;font-weight:700;font-size:10px;white-space:nowrap}.table-wrap th,.table-wrap td{padding:12px 17px;border-bottom:1px solid #233448}.table-wrap tbody tr:last-child td{border-bottom:0}.table-wrap tbody tr:hover{background:#172639}.table-wrap td{color:#b6c6d7}.table-wrap td:first-child{color:#dce7f3;font-weight:600}.table-wrap code,.method-card code{font-size:10px;color:#83e7d8;background:#0b1825;border:1px solid #263a4e;border-radius:5px;padding:2px 5px;direction:ltr;display:inline-block}.table-wrap a{color:var(--teal)}.empty-cell{text-align:center!important;color:#72879e!important;padding:32px!important}.positive{color:var(--red)!important;direction:ltr;white-space:nowrap}.negative{color:var(--green)!important;direction:ltr;white-space:nowrap}.neutral{color:#9baec1!important;direction:ltr;white-space:nowrap}.price-layout{grid-template-columns:minmax(0,1.45fr) minmax(240px,.8fr);align-items:start}.form-panel,.price-summary-panel{padding:20px 22px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}.field{display:grid;gap:5px;min-width:0}.field span{font-size:10px;color:#a8bacb;font-weight:600}.field input,.field select{width:100%;min-width:0;background:#0c1724;color:#e1ebf5;border:1px solid #2a4057;border-radius:9px;padding:10px 11px;outline:none;font-size:11px}.field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #53d5c21a}.field input::placeholder{color:#566a81}.field select option{background:#101c2b}.field-full{grid-column:1/-1}.form-grid .button{margin-top:3px}.form-bottom-actions{display:flex;gap:25px;border-top:1px solid #24364b;margin-top:17px;padding-top:13px}.import-label{cursor:pointer}.price-stat{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26384b;padding:15px 0}.price-stat span{color:#8ea3b8;font-size:11px}.price-stat strong{font-family:Arial,sans-serif;color:#e4eff9;font-size:18px;font-variant-numeric:tabular-nums}.price-tip{padding:14px;margin:20px 0;background:#132b35;border:1px solid #214b51;border-radius:11px}.price-tip b{font-size:11px;color:#a8efe3}.price-tip p{color:#8fa7b9;font-size:10px;line-height:1.9;margin:5px 0 0}.button-full{width:100%}.tiny-button{border:1px solid #384c61;color:#9aadc2;background:#172538;border-radius:6px;padding:4px 7px;font-size:10px}.tiny-button:hover{color:#fff}.forecast-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 22px;margin-bottom:18px}.forecast-intro h2{font-size:18px;margin-top:5px}.forecast-intro p{color:#8fa2b7;font-size:11px;margin:4px 0 0}.forecast-metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px}.forecast-metrics .metric-card{border-color:#544930;background:linear-gradient(150deg,#292619,#151d29)}.forecast-metrics .metric-icon{background:#4a3e25;color:var(--gold)}.forecast-metrics .metric-value{color:#f0d49a}.forecast-legend{display:flex;gap:7px;align-items:center;color:#9fb0c2;font-size:10px;white-space:nowrap}.forecast-legend i{margin-right:7px}.backtest-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.backtest-stats>div{padding:13px;background:#101c2b;border:1px solid #26384d;border-radius:10px}.backtest-stats span{display:block;font-size:10px;color:#92a6ba}.backtest-stats strong{display:block;font-family:Arial,sans-serif;font-size:25px;color:#e4eef9;direction:ltr;text-align:right}.backtest-stats small{display:block;color:#6f849b;font-size:9px}.source-hero{display:flex;align-items:center;gap:19px;padding:24px;margin-bottom:19px}.source-emblem{width:67px;height:67px;border-radius:16px;background:#173a43;border:1px solid #276468;color:#91f0e2;display:grid;place-items:center;font:800 22px Arial,sans-serif;flex-shrink:0}.source-hero h2{font-size:19px}.source-hero p{color:#a0b2c5;font-size:11px;line-height:1.9;margin:5px 0 8px}.method-card{padding:20px 22px}.method-card p{color:#9fb1c3;font-size:11px;line-height:2;margin:11px 0}.method-card b{color:#e0edf7}.attribution{color:#687f96;font-size:10px;line-height:2;padding:5px 3px 25px}.attribution span{display:block}.footer{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #1e2c3e;margin-top:28px;padding:16px 0 7px;color:#5e748b;font-size:9px}.toast{position:fixed;bottom:22px;left:24px;max-width:min(440px,calc(100vw - 48px));padding:12px 16px;border-radius:11px;background:#183143;border:1px solid #2b6970;color:#dffffa;box-shadow:var(--shadow);font-size:11px;z-index:100;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.toast.error{background:#3a2028;border-color:#7f414c;color:#ffe1e3}.mobile-menu{font-size:18px}
+.install-button{background:#1b2b40;border-color:#2c4159;color:#d5e3f1}
+.install-button:hover{background:#243a52}
+@supports(padding:max(0px)){body{padding-bottom:env(safe-area-inset-bottom)}}
+@media(max-width:700px){.install-button{font-size:9px;padding:8px 9px}.top-actions{gap:6px}}
+@media(max-width:1250px){.content-wrap{padding:26px 24px 18px}.topbar{padding:0 24px}.metric-grid{gap:10px}.metric-card{padding:16px}.metric-value{font-size:28px}.medium-value{font-size:23px}}
+@media(max-width:1000px){.sidebar{width:220px}.main-area{margin-right:220px;width:calc(100% - 220px)}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-row{align-items:flex-start;flex-direction:column}.data-pill{margin:0}.price-layout{grid-template-columns:1fr}.metric-value{font-size:31px}}
+@media(max-width:700px){.sidebar{transform:translateX(100%);transition:transform .22s ease;width:258px;box-shadow:-15px 0 40px #0005}.sidebar.open{transform:translateX(0)}.main-area{margin-right:0;width:100%}.topbar{height:61px;padding:0 15px}.mobile-menu{display:block}.breadcrumb{margin-left:auto}.top-actions{gap:8px}.last-updated{display:none}.button{padding:8px 10px;font-size:10px}.content-wrap{padding:23px 15px 15px}h1{font-size:25px}.page-description{font-size:11px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric-card{padding:14px 13px}.metric-value{font-size:26px}.medium-value{font-size:22px}.metric-label{font-size:10px}.metric-tag{font-size:8px}.two-column-grid{grid-template-columns:1fr;gap:13px}.chart-panel{padding:17px 13px}.chart-box{height:270px;min-height:240px}.chart-box-small{height:245px}.panel-header{align-items:flex-start}.chart-source{display:none}.section-heading-row{align-items:flex-start}.section-heading-row h2{font-size:17px}.section-heading-row .text-button{font-size:10px}.forecast-intro{align-items:flex-start;flex-direction:column;padding:18px}.forecast-metrics{grid-template-columns:1fr}.forecast-metrics .metric-card{padding:18px}.form-grid{gap:10px}.form-panel,.price-summary-panel,.insight-panel,.quick-panel{padding:17px 15px}.source-hero{align-items:flex-start;padding:18px;gap:12px}.source-emblem{width:49px;height:49px;font-size:17px}.source-hero h2{font-size:16px}.footer{flex-wrap:wrap;line-height:1.8}.table-panel>.panel-header{padding:15px 13px 8px}.table-wrap table{min-width:700px}.table-wrap th,.table-wrap td{padding:10px 11px}.notice{padding:11px}.chart-footnote{display:none}.backtest-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.metric-grid{grid-template-columns:1fr}.metric-value{font-size:30px}.form-grid{grid-template-columns:1fr}.field-full{grid-column:1}.top-actions .button{font-size:0;gap:0}.top-actions .refresh-symbol{font-size:18px}.backtest-stats{grid-template-columns:1fr}}
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="الرئيسية">
+        <span class="brand-mark">م</span>
+        <span><strong>مؤشر مصر</strong><small>INFLATION MONITOR</small></span>
+      </a>
+      <div class="sidebar-label">لوحة التحليل</div>
+      <nav class="nav-list" aria-label="التنقل الرئيسي">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◈</span> نظرة عامة</button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">⌁</span> تاريخ التضخم</button>
+        <button class="nav-item" data-view="indicators"><span class="nav-icon">▥</span> المؤشرات الاقتصادية</button>
+        <button class="nav-item" data-view="prices"><span class="nav-icon">▤</span> أسعار السلع</button>
+        <button class="nav-item" data-view="basket"><span class="nav-icon">▦</span> سلة مشترياتك</button>
+        <button class="nav-item" data-view="forecast"><span class="nav-icon">↗</span> التوقعات</button>
+        <button class="nav-item" data-view="sources"><span class="nav-icon">◎</span> المصادر والمنهجية</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="source-mini"><span class="status-dot"></span><div><b>مصدر البيانات الأساسي</b><small>World Bank API</small></div></div>
+        <p>البيانات الرسمية والتوقعات معروضة بشكل منفصل.</p>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobileMenu" class="icon-button mobile-menu" aria-label="فتح القائمة">☰</button>
+        <div class="breadcrumb"><span>مصر</span><span class="crumb-sep">/</span><strong id="pageCrumb">نظرة عامة</strong></div>
+        <div class="top-actions">
+          <span class="last-updated" id="lastUpdated">لم يتم تحديث البيانات بعد</span>
+          <button class="button button-secondary install-button" id="installBtn" type="button">＋ تثبيت التطبيق</button>
+          <button class="button button-primary" id="refreshBtn"><span class="refresh-symbol">↻</span> تحديث البيانات</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view active" id="view-overview">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> لوحة الاقتصاد المصري</div>
+              <h1>صورة أوضح للتضخم في <span class="accent-text">مصر</span></h1>
+              <p class="page-description">تابع المؤشرات التاريخية، وافهم تغير القوة الشرائية، واستكشف توقعات إحصائية مبنية على البيانات المتاحة.</p>
+            </div>
+            <div class="data-pill" id="connectionPill"><span class="status-dot"></span><span id="connectionText">جاري الاتصال بالبنك الدولي...</span></div>
+          </div>
+
+          <div id="globalNotice" class="notice notice-info" role="status"><span class="notice-icon">i</span><div><strong>مصدر البيانات</strong><p>يتم تحميل المؤشرات التاريخية من واجهة البنك الدولي. تردد بيانات التضخم هنا سنوي، وليس شهريًا.</p></div></div>
+
+          <div class="metric-grid">
+            <article class="metric-card metric-featured">
+              <div class="metric-top"><span class="metric-label">التضخم السنوي</span><span class="metric-icon">%</span></div>
+              <div class="metric-value" id="inflationValue">—</div>
+              <div class="metric-foot"><span id="inflationYear">بانتظار البيانات</span><span class="metric-tag">سنوي</span></div>
+              <div class="mini-spark" id="inflationSpark" aria-hidden="true"></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">مؤشر أسعار المستهلك</span><span class="metric-icon muted-icon">▥</span></div>
+              <div class="metric-value" id="cpiValue">—</div>
+              <div class="metric-foot"><span id="cpiYear">مؤشر (2010 = 100)</span><span class="metric-tag">CPI</span></div>
+              <div class="metric-note">يقيس تغير مستوى أسعار سلة الاستهلاك.</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">سعر الصرف الرسمي</span><span class="metric-icon muted-icon">＄</span></div>
+              <div class="metric-value medium-value" id="fxValue">—</div>
+              <div class="metric-foot"><span id="fxYear">جنيه لكل دولار</span><span class="metric-tag">EGP/USD</span></div>
+              <div class="metric-note">سعر سنوي رسمي؛ ليس سعر السوق اللحظي.</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">نمو الناتج المحلي</span><span class="metric-icon muted-icon">↗</span></div>
+              <div class="metric-value" id="gdpValue">—</div>
+              <div class="metric-foot"><span id="gdpYear">آخر سنة متاحة</span><span class="metric-tag">GDP</span></div>
+              <div class="metric-note">النمو السنوي الحقيقي للناتج المحلي.</div>
+            </article>
+          </div>
+
+          <div class="section-heading-row">
+            <div><h2>رحلة التضخم عبر الزمن</h2><p>معدل التضخم السنوي المنشور من البنك الدولي</p></div>
+            <button class="text-button" data-goto="history">عرض التحليل الكامل <span>←</span></button>
+          </div>
+          <div class="panel chart-panel">
+            <div class="panel-header"><div><h3>التضخم السنوي في مصر</h3><span class="panel-subtitle">النسبة المئوية — سنوي</span></div><span class="chart-source">World Development Indicators</span></div>
+            <div id="inflationChart" class="chart-box"><div class="chart-loading">يتم تحميل البيانات...</div></div>
+            <div class="chart-legend"><span class="legend-dot legend-main"></span> التضخم السنوي <span class="chart-footnote">المصدر: البنك الدولي</span></div>
+          </div>
+
+          <div class="two-column-grid overview-bottom">
+            <div class="panel insight-panel">
+              <div class="panel-header"><div><h3>ماذا تعني الأرقام؟</h3><span class="panel-subtitle">قراءة سريعة للمؤشر</span></div><span class="panel-icon">✦</span></div>
+              <div class="insight-body" id="inflationInsight"><b>بانتظار البيانات</b><p>عند اكتمال التحميل سيظهر شرح موجز لآخر قيمة منشورة.</p></div>
+            </div>
+            <div class="panel quick-panel">
+              <div class="panel-header"><div><h3>أدوات سريعة</h3><span class="panel-subtitle">استخدم البيانات بطريقتك</span></div></div>
+              <button class="quick-action" data-goto="forecast"><span class="quick-action-icon">↗</span><span><b>استكشف توقعات التضخم</b><small>توقعات سنوية تجريبية مع اختبار تاريخي</small></span><span class="quick-arrow">←</span></button>
+              <button class="quick-action" data-goto="prices"><span class="quick-action-icon">＋</span><span><b>سجّل سعر سلعة</b><small>تابع التغيرات التي ترصدها بنفسك</small></span><span class="quick-arrow">←</span></button>
+              <button class="quick-action" data-goto="sources"><span class="quick-action-icon">◎</span><span><b>راجع المصادر والمنهجية</b><small>اعرف ما تقيسه البيانات وما لا تقيسه</small></span><span class="quick-arrow">←</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-history">
+          <div class="view-heading"><div class="eyebrow"><span class="eyebrow-line"></span> السلاسل الزمنية</div><h1>تاريخ التضخم</h1><p class="page-description">استكشف معدلات التضخم ومؤشر أسعار المستهلك عبر السنوات المتاحة.</p></div>
+          <div class="metric-grid compact-grid">
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">أعلى تضخم في السلسلة</span><span class="metric-icon">↑</span></div><div class="metric-value" id="maxInflation">—</div><div class="metric-foot"><span id="maxInflationYear">—</span><span class="metric-tag">أعلى قيمة</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">أقل تضخم في السلسلة</span><span class="metric-icon muted-icon">↓</span></div><div class="metric-value" id="minInflation">—</div><div class="metric-foot"><span id="minInflationYear">—</span><span class="metric-tag">أقل قيمة</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">عدد المشاهدات</span><span class="metric-icon muted-icon">#</span></div><div class="metric-value" id="inflationCount">—</div><div class="metric-foot"><span>سنوات بها بيانات</span><span class="metric-tag">تاريخي</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">التغيير من السنة السابقة</span><span class="metric-icon muted-icon">Δ</span></div><div class="metric-value" id="inflationDelta">—</div><div class="metric-foot"><span id="deltaYears">—</span><span class="metric-tag">نقطة مئوية</span></div></article>
+          </div>
+          <div class="panel chart-panel"><div class="panel-header"><div><h3>معدل التضخم السنوي</h3><span class="panel-subtitle">التغير السنوي في أسعار المستهلكين (%)</span></div><a class="source-link" href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=EG" target="_blank" rel="noopener">فتح المصدر ↗</a></div><div id="historyInflationChart" class="chart-box"><div class="chart-loading">يتم تحميل البيانات...</div></div></div>
+          <div class="panel chart-panel"><div class="panel-header"><div><h3>مؤشر أسعار المستهلك (CPI)</h3><span class="panel-subtitle">سنة الأساس 2010 = 100</span></div><a class="source-link" href="https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=EG" target="_blank" rel="noopener">فتح المصدر ↗</a></div><div id="cpiChart" class="chart-box"><div class="chart-loading">يتم تحميل البيانات...</div></div><p class="chart-explain">ارتفاع المؤشر يعني أن مستوى الأسعار أعلى مقارنة بسنة الأساس. لا يعني انخفاض معدل التضخم بالضرورة أن الأسعار نفسها انخفضت.</p></div>
+          <div class="panel table-panel"><div class="panel-header"><div><h3>البيانات التاريخية</h3><span class="panel-subtitle">آخر 15 مشاهدة سنوية</span></div><button id="exportInflationCsv" class="button button-secondary">تصدير CSV ↓</button></div><div class="table-wrap"><table><thead><tr><th>السنة</th><th>التضخم السنوي</th><th>مؤشر CPI</th><th>تغير التضخم عن العام السابق</th></tr></thead><tbody id="historyTableBody"><tr><td colspan="4" class="empty-cell">يتم تحميل البيانات...</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="view" id="view-indicators">
+          <div class="view-heading"><div class="eyebrow"><span class="eyebrow-line"></span> الاقتصاد الكلي</div><h1>المؤشرات الاقتصادية</h1><p class="page-description">قارن المؤشرات التي قد ترتبط بالتضخم، مع الانتباه لاختلاف تردد البيانات وعدم اعتبار الارتباط دليلًا على السببية.</p></div>
+          <div class="notice notice-warn"><span class="notice-icon">!</span><div><strong>ملاحظة مهمة</strong><p>المؤشرات التالية تاريخية وغالبًا سنوية. سعر الصرف المعروض هو مؤشر رسمي سنوي، وليس سعر الدولار الحالي في السوق.</p></div></div>
+          <div class="panel chart-panel"><div class="panel-header"><div><h3>سعر الصرف الرسمي</h3><span class="panel-subtitle">عملة محلية لكل دولار أمريكي</span></div><a class="source-link" href="https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=EG" target="_blank" rel="noopener">مصدر البيانات ↗</a></div><div id="fxChart" class="chart-box"><div class="chart-loading">يتم تحميل البيانات...</div></div></div>
+          <div class="two-column-grid">
+            <div class="panel chart-panel"><div class="panel-header"><div><h3>نمو الناتج المحلي الحقيقي</h3><span class="panel-subtitle">نسبة مئوية سنوية</span></div><a class="source-link" href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=EG" target="_blank" rel="noopener">المصدر ↗</a></div><div id="gdpChart" class="chart-box chart-box-small"><div class="chart-loading">يتم تحميل البيانات...</div></div></div>
+            <div class="panel chart-panel"><div class="panel-header"><div><h3>سعر الفائدة على الإقراض</h3><span class="panel-subtitle">نسبة مئوية سنوية</span></div><a class="source-link" href="https://data.worldbank.org/indicator/FR.INR.LEND?locations=EG" target="_blank" rel="noopener">المصدر ↗</a></div><div id="rateChart" class="chart-box chart-box-small"><div class="chart-loading">يتم تحميل البيانات...</div></div></div>
+          </div>
+          <div class="panel table-panel"><div class="panel-header"><div><h3>ملخص آخر مشاهدة لكل مؤشر</h3><span class="panel-subtitle">القيم الأصلية كما نشرها البنك الدولي</span></div></div><div class="table-wrap"><table><thead><tr><th>المؤشر</th><th>آخر قيمة</th><th>السنة</th><th>الوحدة</th></tr></thead><tbody id="indicatorsTableBody"><tr><td colspan="4" class="empty-cell">يتم تحميل البيانات...</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="view" id="view-prices">
+          <div class="view-heading"><div class="eyebrow"><span class="eyebrow-line"></span> رصد محلي</div><h1>متابعة أسعار السلع</h1><p class="page-description">سجّل الأسعار التي ترصدها بنفسك أو تستورد ملفًا. ستُحفظ السجلات في هذا المتصفح فقط.</p></div>
+          <div class="notice notice-warn"><span class="notice-icon">!</span><div><strong>هذه الأسعار ليست من البنك الدولي</strong><p>لا يوفر مؤشر التضخم السنوي قاعدة أسعار لحظية للحوم والزيت والسلع داخل المحافظات. أدخل أسعارًا موثقة بنفسك، وسجّل المصدر والتاريخ في خانة الملاحظات.</p></div></div>
+          <div class="two-column-grid price-layout">
+            <div class="panel form-panel"><div class="panel-header"><div><h3>إضافة ملاحظة سعرية</h3><span class="panel-subtitle">سجّل كل سعر بتاريخ منفصل لمقارنة التغير</span></div><span class="panel-icon">＋</span></div>
+              <form id="priceForm" class="form-grid">
+                <label class="field field-full"><span>اسم السلعة</span><input id="productName" required maxlength="80" placeholder="مثال: زيت عباد الشمس"></label>
+                <label class="field"><span>الفئة</span><select id="productCategory"><option>مواد غذائية</option><option>خضروات وفاكهة</option><option>لحوم ودواجن</option><option>مواصلات ووقود</option><option>مرافق</option><option>أخرى</option></select></label>
+                <label class="field"><span>السعر بالجنيه</span><input id="productPrice" type="number" step="0.01" min="0.01" required placeholder="مثال: 85"></label>
+                <label class="field"><span>الوحدة / حجم العبوة</span><input id="productUnit" required maxlength="40" placeholder="مثال: لتر أو كيلو"></label>
+                <label class="field"><span>الموقع</span><input id="productLocation" maxlength="70" placeholder="مثال: دمنهور"></label>
+                <label class="field"><span>تاريخ الرصد</span><input id="productDate" type="date" required></label>
+                <label class="field field-full"><span>المصدر أو الملاحظات (اختياري)</span><input id="productSource" maxlength="160" placeholder="اسم المتجر أو رابط المصدر"></label>
+                <button class="button button-primary field-full" type="submit">+ حفظ السعر</button>
+              </form>
+              <div class="form-bottom-actions"><button id="downloadPriceTemplate" class="text-button">تنزيل قالب CSV</button><label for="importPricesFile" class="text-button import-label">استيراد CSV</label><input type="file" id="importPricesFile" accept=".csv,text/csv" hidden></div>
+            </div>
+            <div class="panel price-summary-panel"><div class="panel-header"><div><h3>ملخص الرصد</h3><span class="panel-subtitle">وفق السجلات التي أدخلتها</span></div><span class="panel-icon">▤</span></div><div class="price-stat"><span>عدد السجلات</span><strong id="priceRecordCount">0</strong></div><div class="price-stat"><span>عدد السلع المختلفة</span><strong id="priceProductCount">0</strong></div><div class="price-stat"><span>أحدث تاريخ رصد</span><strong id="priceLatestDate">—</strong></div><div class="price-tip"><b>نصيحة لتحليل أدق</b><p>حافظ على نفس الوحدة والموقع قدر الإمكان؛ سعر عبوة 700 مل لا يقارن مباشرة بسعر لتر كامل.</p></div><button id="exportPricesCsv" class="button button-secondary button-full">تصدير سجلات الأسعار ↓</button></div>
+          </div>
+          <div class="panel table-panel"><div class="panel-header"><div><h3>سجل الأسعار</h3><span class="panel-subtitle">يعرض أحدث السجلات أولًا مع مقارنة بالسجل السابق المطابق إن وُجد</span></div><button id="clearPricesBtn" class="button button-danger-outline">مسح السجلات</button></div><div class="table-wrap"><table><thead><tr><th>تاريخ الرصد</th><th>السلعة</th><th>الموقع</th><th>السعر</th><th>الوحدة</th><th>التغير عن السابق</th><th>المصدر / ملاحظات</th><th></th></tr></thead><tbody id="priceTableBody"><tr><td colspan="8" class="empty-cell">لا توجد سجلات حتى الآن. أضف أول سعر من النموذج.</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="view" id="view-basket">
+          <div class="view-heading"><div class="eyebrow"><span class="eyebrow-line"></span> القوة الشرائية</div><h1>سلة مشترياتك</h1><p class="page-description">كوّن سلة من السلع التي سجلت أسعارها، واحسب تكلفتها الحالية وقارنها بالأسعار المسجلة السابقة عند توفرها.</p></div>
+          <div class="notice notice-info"><span class="notice-icon">i</span><div><strong>الحساب يعتمد على بياناتك</strong><p>لن تظهر نتيجة موثوقة إلا للسلع التي سجلت لها أسعارًا. لا توجد أسعار تجريبية مضافة افتراضيًا.</p></div></div>
+          <div class="two-column-grid basket-layout">
+            <div class="panel form-panel"><div class="panel-header"><div><h3>إضافة سلعة للسلة</h3><span class="panel-subtitle">اختر من السلع التي رصدتها</span></div><span class="panel-icon">＋</span></div><form id="basketForm" class="form-grid"><label class="field field-full"><span>السلعة</span><select id="basketProduct" required><option value="">لا توجد أسعار مسجلة بعد</option></select></label><label class="field field-full"><span>الكمية حسب الوحدة المسجلة</span><input id="basketQuantity" type="number" min="0.01" step="0.01" value="1" required></label><button class="button button-primary field-full" type="submit">إضافة إلى السلة</button></form></div>
+            <div class="panel basket-total-panel"><span class="metric-label">إجمالي تكلفة السلة الحالية</span><div class="basket-total" id="basketCurrentTotal">—</div><div class="basket-total-caption" id="basketProductTotalCaption">أضف سلعًا من سجل أسعارك</div><div class="basket-compare"><div><span>التكلفة حسب الأسعار السابقة</span><strong id="basketPreviousTotal">—</strong></div><div><span>التغير في التكلفة</span><strong id="basketChange">—</strong></div></div><p class="tiny-note">المقارنة تستخدم آخر سعر سابق مسجل لكل سلعة، إن وجد، ولا تمثل مؤشر تضخم رسميًا.</p></div>
+          </div>
+          <div class="panel table-panel"><div class="panel-header"><div><h3>عناصر السلة</h3><span class="panel-subtitle">يمكن تعديل الكميات أو حذف العناصر</span></div><button id="clearBasketBtn" class="button button-secondary">تفريغ السلة</button></div><div class="table-wrap"><table><thead><tr><th>السلعة</th><th>الكمية</th><th>السعر الحالي / وحدة</th><th>التكلفة الحالية</th><th>التكلفة السابقة</th><th></th></tr></thead><tbody id="basketTableBody"><tr><td colspan="6" class="empty-cell">السلة فارغة حاليًا.</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="view" id="view-forecast">
+          <div class="view-heading"><div class="eyebrow"><span class="eyebrow-line"></span> نمذجة إحصائية</div><h1>توقعات التضخم</h1><p class="page-description">تقدير إحصائي مبني على السلسلة السنوية المتاحة، وليس توقعًا رسميًا أو ضمانًا لما سيحدث.</p></div>
+          <div class="notice notice-warn"><span class="notice-icon">!</span><div><strong>التوقع سنوي وليس شهريًا</strong><p>مؤشر التضخم المستخدم من البنك الدولي سنوي. لا يمكن تحويله بأمان إلى توقعات لمدة 3 أو 6 أشهر من دون سلسلة شهرية مستقلة. النتائج التالية توقع سنوي تجريبي لاستخدامه في الاستكشاف فقط.</p></div></div>
+          <div class="forecast-intro panel"><div><span class="metric-label">طريقة التوقع</span><h2 id="forecastModelName">سيتم اختيار النموذج بعد تحميل البيانات</h2><p id="forecastModelDescription">تتم مقارنة نماذج بسيطة باستخدام اختبار تاريخي، ثم اختيار الأقل خطأ في التوقع لسنة واحدة.</p></div><button class="button button-secondary" id="recalculateForecast">إعادة حساب التوقع</button></div>
+          <div class="metric-grid forecast-metrics" id="forecastCards"><article class="metric-card"><div class="metric-top"><span class="metric-label">التوقع للسنة القادمة</span><span class="metric-icon">↗</span></div><div class="metric-value">—</div><div class="metric-foot"><span>بانتظار البيانات</span></div></article></div>
+          <div class="panel chart-panel"><div class="panel-header"><div><h3>التضخم التاريخي والتوقع</h3><span class="panel-subtitle">السنوات القادمة المعروضة هي نتائج النموذج وليست بيانات منشورة</span></div><span class="forecast-legend"><i class="legend-dot legend-main"></i> فعلي <i class="legend-dot legend-forecast"></i> توقع</span></div><div id="forecastChart" class="chart-box"><div class="chart-loading">يتم تحميل البيانات...</div></div></div>
+          <div class="two-column-grid">
+            <div class="panel insight-panel"><div class="panel-header"><div><h3>أداء النموذج تاريخيًا</h3><span class="panel-subtitle">اختبار رجعي على بيانات سابقة</span></div></div><div class="backtest-stats"><div><span>MAE</span><strong id="forecastMae">—</strong><small>متوسط الخطأ المطلق (نقطة مئوية)</small></div><div><span>عدد اختبارات سنة واحدة</span><strong id="forecastTestCount">—</strong><small>حسب البيانات المتاحة</small></div></div><p id="forecastBacktestNote" class="chart-explain">يتم حساب المقاييس بعد تحميل السلسلة التاريخية.</p></div>
+            <div class="panel insight-panel"><div class="panel-header"><div><h3>كيف تقرأ التوقع؟</h3><span class="panel-subtitle">ملاحظات قبل اتخاذ أي قرار</span></div><span class="panel-icon">i</span></div><div class="insight-body"><p>التوقع يعتمد على الأنماط التاريخية وحدها في هذه النسخة. لا يدخل تلقائيًا أحداثًا مستقبلية أو قرارات سياسة نقدية أو صدمات سعر الصرف.</p><p>ارتفاع أو انخفاض معدل التضخم لا يخبرك وحده بما سيحدث لأسعار سلعة معينة.</p></div></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-sources">
+          <div class="view-heading"><div class="eyebrow"><span class="eyebrow-line"></span> شفافية البيانات</div><h1>المصادر والمنهجية</h1><p class="page-description">نعرض كل رقم مع مصدره وتردده وحدوده. عند غياب البيانات، نوضح ذلك بدلًا من اختراع قيمة.</p></div>
+          <div class="source-hero panel"><div class="source-emblem">WB</div><div><span class="eyebrow">المصدر الأساسي</span><h2>World Bank — World Development Indicators</h2><p>واجهة المؤشرات الرسمية API v2، ولا تتطلب مفتاح وصول للاستخدام الأساسي. يتم طلب السلاسل الخاصة بمصر باستخدام رمز الدولة EGY.</p><a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/889392" target="_blank" rel="noopener" class="source-link">توثيق API الرسمي ↗</a></div></div>
+          <div class="panel table-panel"><div class="panel-header"><div><h3>المؤشرات المستخدمة</h3><span class="panel-subtitle">يمكن فتح صفحة كل مؤشر لمراجعة بياناته</span></div></div><div class="table-wrap"><table><thead><tr><th>المؤشر</th><th>الرمز</th><th>الوحدة / التردد</th><th>المصدر</th></tr></thead><tbody>
+            <tr><td>التضخم، أسعار المستهلكين</td><td><code>FP.CPI.TOTL.ZG</code></td><td>نسبة مئوية — سنوي</td><td><a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=EG" target="_blank" rel="noopener">World Bank ↗</a></td></tr>
+            <tr><td>مؤشر أسعار المستهلك</td><td><code>FP.CPI.TOTL</code></td><td>مؤشر (2010 = 100) — سنوي</td><td><a href="https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=EG" target="_blank" rel="noopener">World Bank ↗</a></td></tr>
+            <tr><td>نمو الناتج المحلي الإجمالي الحقيقي</td><td><code>NY.GDP.MKTP.KD.ZG</code></td><td>نسبة مئوية — سنوي</td><td><a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=EG" target="_blank" rel="noopener">World Bank ↗</a></td></tr>
+            <tr><td>سعر الصرف الرسمي</td><td><code>PA.NUS.FCRF</code></td><td>جنيه لكل دولار — سنوي</td><td><a href="https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=EG" target="_blank" rel="noopener">World Bank ↗</a></td></tr>
+            <tr><td>سعر الفائدة على الإقراض</td><td><code>FR.INR.LEND</code></td><td>نسبة مئوية — سنوي</td><td><a href="https://data.worldbank.org/indicator/FR.INR.LEND?locations=EG" target="_blank" rel="noopener">World Bank ↗</a></td></tr>
+          </tbody></table></div></div>
+          <div class="two-column-grid">
+            <div class="panel method-card"><div class="panel-header"><h3>الحسابات</h3><span class="panel-icon">ƒx</span></div><p><b>تغير السعر %</b><br><code>((السعر الجديد ÷ السعر القديم) − 1) × 100</code></p><p><b>التضخم من CPI %</b><br><code>((CPI الحالي ÷ CPI السابق) − 1) × 100</code></p><p>تُعرض قيمة التضخم المنشورة مباشرة من البنك الدولي، ولا نعيد تعريفها من مؤشر CPI في الصفحة الرئيسية.</p></div>
+            <div class="panel method-card"><div class="panel-header"><h3>حدود الاستخدام</h3><span class="panel-icon">!</span></div><p>البيانات السنوية لا تكفي لقياس الأسعار اليومية أو توقع التضخم شهريًا.</p><p>سجلات أسعار السلع تُحفظ محليًا في المتصفح، ولا تُرفع إلى البنك الدولي.</p><p>التنبؤ نموذج تجريبي مبني على التاريخ فقط، وليس استشارة استثمارية أو توقعًا رسميًا.</p></div>
+          </div>
+          <div class="attribution">Source: World Bank, World Development Indicators. Indicator-level source, methodology, coverage, and last observation date are available in the linked data pages. <span>License: CC BY 4.0 where applicable.</span></div>
+        </section>
+
+        <footer class="footer"><span>مؤشر مصر للتضخم</span><span>بيانات تاريخية ≠ توقعات مستقبلية</span><span>مصدر المؤشرات: البنك الدولي</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+const INDICATORS = {
+  inflation: { code: 'FP.CPI.TOTL.ZG', label: 'التضخم السنوي', unit: '%', source: 'https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=EG' },
+  cpi: { code: 'FP.CPI.TOTL', label: 'مؤشر أسعار المستهلك', unit: 'مؤشر (2010 = 100)', source: 'https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=EG' },
+  gdp: { code: 'NY.GDP.MKTP.KD.ZG', label: 'نمو الناتج المحلي الحقيقي', unit: '%', source: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=EG' },
+  fx: { code: 'PA.NUS.FCRF', label: 'سعر الصرف الرسمي', unit: 'جنيه / دولار', source: 'https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=EG' },
+  lending: { code: 'FR.INR.LEND', label: 'سعر الفائدة على الإقراض', unit: '%', source: 'https://data.worldbank.org/indicator/FR.INR.LEND?locations=EG' }
+};
+
+function percentChange(previous, current) {
+  const a = Number(previous), b = Number(current);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || a === 0) return null;
+  return ((b / a) - 1) * 100;
+}
+
+function mean(values) {
+  const valid = values.filter(v => v !== null && v !== undefined && v !== '').map(Number).filter(Number.isFinite);
+  if (!valid.length) return null;
+  return valid.reduce((sum, v) => sum + v, 0) / valid.length;
+}
+
+function forecastOne(values, model) {
+  if (!values.length) return null;
+  const last = values[values.length - 1];
+  if (model === 'naive') return last;
+  if (model === 'mean3') return mean(values.slice(-3));
+  if (model === 'damped') {
+    const diffs = [];
+    for (let i = Math.max(1, values.length - 4); i < values.length; i++) diffs.push(values[i] - values[i - 1]);
+    const trend = mean(diffs) ?? 0;
+    return last + trend * 0.5;
+  }
+  return last;
+}
+
+function rollingBacktest(values) {
+  const models = ['naive', 'mean3', 'damped'];
+  const n = values.length;
+  if (n < 8) return { selectedModel: 'naive', mae: null, errors: [], testCount: 0, modelScores: {} };
+  const start = Math.max(5, n - 15);
+  const errorsByModel = Object.fromEntries(models.map(m => [m, []]));
+  for (let i = start; i < n; i++) {
+    const train = values.slice(0, i);
+    const actual = values[i];
+    for (const model of models) {
+      const predicted = forecastOne(train, model);
+      if (Number.isFinite(predicted) && Number.isFinite(actual)) errorsByModel[model].push(Math.abs(actual - predicted));
+    }
+  }
+  const scores = Object.fromEntries(models.map(m => [m, mean(errorsByModel[m]) ?? Infinity]));
+  const selectedModel = models.reduce((best, model) => scores[model] < scores[best] ? model : best, models[0]);
+  return { selectedModel, mae: scores[selectedModel], errors: errorsByModel[selectedModel], testCount: errorsByModel[selectedModel].length, modelScores: scores };
+}
+
+function forecastSeries(observations, horizon = 3) {
+  const valid = observations.filter(d => Number.isFinite(d.year) && Number.isFinite(d.value)).slice().sort((a,b) => a.year - b.year);
+  if (valid.length < 8) return { error: 'توجد مشاهدات سنوية غير كافية لتكوين توقع تجريبي مفيد.', forecasts: [], backtest: null };
+  const values = valid.map(d => d.value);
+  const backtest = rollingBacktest(values);
+  let train = values.slice();
+  const forecasts = [];
+  for (let step = 1; step <= horizon; step++) {
+    const value = forecastOne(train, backtest.selectedModel);
+    forecasts.push({ year: valid[valid.length - 1].year + step, value, horizon: step, model: backtest.selectedModel });
+    // Add generated value to the recursive series for subsequent horizons.
+    train.push(value);
+  }
+  return { forecasts, backtest, model: backtest.selectedModel, latestYear: valid[valid.length - 1].year, latestValue: values[values.length - 1] };
+}
+
+function modelLabel(model) {
+  return ({ naive: 'استمرار آخر قيمة (Naive)', mean3: 'متوسط آخر 3 سنوات', damped: 'اتجاه مخفّض (Damped Trend)' })[model] ?? model;
+}
+
+function getLatest(observations) {
+  const valid = (observations || []).filter(d => Number.isFinite(d.value) && Number.isFinite(d.year)).slice().sort((a,b) => b.year - a.year);
+  return valid[0] || null;
+}
+
+function getPrevious(observations, beforeYear) {
+  const valid = (observations || []).filter(d => Number.isFinite(d.value) && Number.isFinite(d.year) && d.year < beforeYear).slice().sort((a,b) => b.year - a.year);
+  return valid[0] || null;
+}
+
+  </script>
+  <script>
+
+
+const API_BASE = 'https://api.worldbank.org/v2/country/EGY/indicator/';
+const DATA_CACHE_KEY = 'eim.worldbank.data.v1';
+const PRICE_KEY = 'eim.local.prices.v1';
+const BASKET_KEY = 'eim.local.basket.v1';
+const state = { data: {}, prices: loadLocal(PRICE_KEY, []), basket: loadLocal(BASKET_KEY, []), toastTimer: null };
+const fmt = (v, digits = 1) => Number.isFinite(Number(v)) ? new Intl.NumberFormat('ar-EG', { maximumFractionDigits: digits, minimumFractionDigits: 0 }).format(Number(v)) : '—';
+const fmtEn = (v, digits = 1) => Number.isFinite(Number(v)) ? new Intl.NumberFormat('en-US', { maximumFractionDigits: digits, minimumFractionDigits: 0 }).format(Number(v)) : '—';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+function loadLocal(key, fallback) { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; } }
+function saveLocal(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { showToast('تعذر الحفظ في المتصفح؛ قد تكون مساحة التخزين ممتلئة.', true); } }
+function showToast(message, error = false) { const el = $('toast'); el.textContent = message; el.classList.toggle('error', error); el.classList.add('show'); clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => el.classList.remove('show'), 3400); }
+function sortObs(rows) { return (rows || []).filter(r => Number.isFinite(r.year) && Number.isFinite(r.value)).slice().sort((a,b) => a.year - b.year); }
+
+async function fetchIndicator(code) {
+  const firstUrl = `${API_BASE}${encodeURIComponent(code)}?format=json&per_page=100&page=1`;
+  const firstResponse = await fetch(firstUrl, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+  if (!firstResponse.ok) throw new Error(`World Bank HTTP ${firstResponse.status}`);
+  const first = await firstResponse.json();
+  if (!Array.isArray(first) || !first[0]) throw new Error('استجابة غير مفهومة من واجهة البنك الدولي');
+  const meta = first[0];
+  let pages = first[0].pages || 1;
+  let raw = Array.isArray(first[1]) ? first[1] : [];
+  for (let page = 2; page <= pages; page++) {
+    const url = `${API_BASE}${encodeURIComponent(code)}?format=json&per_page=100&page=${page}`;
+    const response = await fetch(url, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+    if (!response.ok) throw new Error(`World Bank HTTP ${response.status}`);
+    const result = await response.json();
+    if (Array.isArray(result?.[1])) raw = raw.concat(result[1]);
+  }
+  const observations = raw.map(row => ({ year: Number(row.date), value: row.value === null ? null : Number(row.value) }))
+    .filter(row => Number.isFinite(row.year) && Number.isFinite(row.value)).sort((a,b) => a.year - b.year);
+  return { code, name: meta.name || code, observations, retrievedAt: new Date().toISOString(), source: `https://api.worldbank.org/v2/country/EGY/indicator/${code}?format=json&per_page=100` };
+}
+
+function setConnection(status, text) {
+  const pill = $('connectionPill'); pill.classList.toggle('error', status === 'error');
+  $('connectionText').textContent = text;
+  const dot = pill.querySelector('.status-dot');
+  dot.style.background = status === 'ok' ? 'var(--teal)' : status === 'error' ? 'var(--red)' : 'var(--gold)';
+}
+
+function saveDataCache() { try { localStorage.setItem(DATA_CACHE_KEY, JSON.stringify({ savedAt: new Date().toISOString(), data: state.data })); } catch { /* cache is optional */ } }
+function loadDataCache() {
+  try { const parsed = JSON.parse(localStorage.getItem(DATA_CACHE_KEY) || 'null'); if (parsed?.data) state.data = parsed.data; return parsed; } catch { return null; }
+}
+
+async function refreshData(manual = false) {
+  const btn = $('refreshBtn'); btn.disabled = true; btn.innerHTML = '<span class="refresh-symbol">↻</span> جاري التحديث';
+  setConnection('loading', 'جاري الاتصال بالبنك الدولي...');
+  let successCount = 0; const errors = [];
+  const entries = Object.entries(INDICATORS);
+  await Promise.all(entries.map(async ([key, item]) => {
+    try { const result = await fetchIndicator(item.code); if (result.observations.length) { state.data[key] = result; successCount++; } else errors.push(item.code + ': لا توجد مشاهدات'); }
+    catch (err) { errors.push(item.code + ': ' + (err?.message || 'خطأ اتصال')); }
+  }));
+  if (successCount > 0) {
+    saveDataCache(); renderAll();
+    const timestamp = new Date().toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+    $('lastUpdated').textContent = `آخر اتصال: ${timestamp}`;
+    setConnection('ok', errors.length ? `تم تحديث ${successCount} من ${entries.length} مؤشرات` : 'متصل — بيانات البنك الدولي');
+    const notice = $('globalNotice');
+    notice.className = errors.length ? 'notice notice-warn' : 'notice notice-info';
+    notice.innerHTML = `<span class="notice-icon">${errors.length ? '!' : 'i'}</span><div><strong>${errors.length ? 'تم تحديث بعض المؤشرات' : 'تم تحميل البيانات'}</strong><p>${errors.length ? `تعذر تحميل بعض المؤشرات (${esc(errors.map(e => e.split(':')[0]).join('، '))}). القيم المحفوظة السابقة ستظل متاحة إن وُجدت.` : 'البيانات من World Bank API. بعض المؤشرات قد تتأخر سنة أو أكثر حسب جدول النشر.'} التردد السنوي لا يسمح باستنتاج حركة الأسعار الشهرية.</p></div>`;
+    if (manual) showToast(errors.length ? 'تم تحديث البيانات المتاحة، لكن بعض المؤشرات فشل تحميلها.' : 'تم تحديث المؤشرات بنجاح.');
+  } else if (Object.keys(state.data).length) {
+    renderAll(); setConnection('error', 'تعذر الاتصال — تعرض بيانات مخزنة');
+    $('globalNotice').className = 'notice notice-warn'; $('globalNotice').innerHTML = '<span class="notice-icon">!</span><div><strong>الاتصال بالبنك الدولي غير متاح حاليًا</strong><p>تُعرض آخر بيانات مخزنة في هذا المتصفح. اضغط تحديث البيانات لاحقًا لمحاولة الاتصال مرة أخرى.</p></div>';
+    if (manual) showToast('تعذر الاتصال حاليًا. تعرض آخر بيانات مخزنة إن وُجدت.', true);
+  } else {
+    setConnection('error', 'لا توجد بيانات متاحة');
+    $('globalNotice').className = 'notice notice-warn'; $('globalNotice').innerHTML = '<span class="notice-icon">!</span><div><strong>لم نستطع جلب البيانات</strong><p>تحقق من اتصال الإنترنت، ثم أعد المحاولة. قد يحجب المتصفح أو الشبكة الوصول إلى واجهة البنك الدولي. لم نعرض أرقامًا بديلة أو وهمية.</p></div>';
+    document.querySelectorAll('.chart-box').forEach(el => el.innerHTML = '<div class="chart-loading">تعذر تحميل البيانات. تحقق من الإنترنت ثم أعد المحاولة.</div>');
+    if (manual) showToast('فشل جلب البيانات. تحقق من الإنترنت وأعد المحاولة.', true);
+  }
+  btn.disabled = false; btn.innerHTML = '<span class="refresh-symbol">↻</span> تحديث البيانات';
+}
+
+function renderLineChart(containerId, observations, opts = {}) {
+  const container = $(containerId);
+  if (!container) return;
+  const rows = sortObs(observations).filter(d => Number.isFinite(d.value));
+  const forecasts = (opts.forecasts || []).filter(d => Number.isFinite(d.year) && Number.isFinite(d.value)).slice().sort((a,b)=>a.year-b.year);
+  if (!rows.length) { container.innerHTML = '<div class="chart-loading">لا توجد بيانات متاحة لهذا المؤشر.</div>'; return; }
+  const width = Math.max(280, Math.floor(container.clientWidth || 720));
+  const height = opts.height || 300;
+  const pad = { l: 56, r: 20, t: 18, b: 35 };
+  const plotW = width - pad.l - pad.r, plotH = height - pad.t - pad.b;
+  let min = Math.min(...rows.map(d=>d.value), ...forecasts.map(d=>d.value));
+  let max = Math.max(...rows.map(d=>d.value), ...forecasts.map(d=>d.value));
+  if (min === max) { min -= 1; max += 1; }
+  const dataRange = max - min;
+  min -= dataRange * .08; max += dataRange * .08;
+  const firstYear = rows[0].year;
+  const lastYear = forecasts.length ? forecasts[forecasts.length-1].year : rows[rows.length-1].year;
+  const xAt = year => pad.l + ((year - firstYear) / Math.max(1, lastYear - firstYear)) * plotW;
+  const yAt = value => pad.t + ((max - value) / (max - min)) * plotH;
+  const tickValues = Array.from({length:5},(_,i)=>max-((max-min)*i/4));
+  let svg = `<svg role="img" aria-label="${esc(opts.aria || 'رسم بياني تاريخي')}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">`;
+  tickValues.forEach(value=>{
+    const y=yAt(value);
+    svg += `<line x1="${pad.l}" y1="${y}" x2="${width-pad.r}" y2="${y}" stroke="#26384c" stroke-width="1" stroke-dasharray="3 5"/>`;
+    svg += `<text x="${pad.l-10}" y="${y+4}" fill="#71869d" font-size="10" text-anchor="end">${esc(fmtEn(value,opts.digits??1))}</text>`;
+  });
+  const yearCandidates = [...rows.filter((d,i)=>i===0 || i===rows.length-1 || i%Math.max(1,Math.ceil(rows.length/7))===0).map(d=>d.year), ...forecasts.map(d=>d.year)];
+  const tickYears = [...new Set(yearCandidates)].sort((a,b)=>a-b);
+  tickYears.forEach(year=>{const x=xAt(year); svg += `<text x="${x}" y="${height-10}" fill="#71869d" font-size="10" text-anchor="middle">${year}</text>`;});
+  const historyPath = rows.map((d,i)=>`${i===0?'M':'L'} ${xAt(d.year).toFixed(2)} ${yAt(d.value).toFixed(2)}`).join(' ');
+  const historyArea = `${historyPath} L ${xAt(rows[rows.length-1].year)} ${height-pad.b} L ${xAt(rows[0].year)} ${height-pad.b} Z`;
+  svg += `<path d="${historyArea}" fill="${opts.fill||'#53d5c2'}" opacity=".08"/>`;
+  svg += `<path d="${historyPath}" fill="none" stroke="${opts.color||'#53d5c2'}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const markerStep=Math.max(1,Math.ceil(rows.length/32));
+  rows.forEach((d,i)=>{if(i%markerStep===0||i===rows.length-1)svg+=`<circle cx="${xAt(d.year)}" cy="${yAt(d.value)}" r="2.8" fill="${opts.color||'#53d5c2'}" stroke="#112033" stroke-width="1.5"><title>${d.year}: ${fmtEn(d.value,2)}${opts.suffix||''}</title></circle>`;});
+  if (forecasts.length) {
+    const last=rows[rows.length-1];
+    let forecastPath=`M ${xAt(last.year)} ${yAt(last.value)}`;
+    forecasts.forEach(d=>{forecastPath+=` L ${xAt(d.year)} ${yAt(d.value)}`;});
+    svg+=`<line x1="${xAt(last.year)}" y1="${pad.t}" x2="${xAt(last.year)}" y2="${height-pad.b}" stroke="#8d7548" stroke-width="1" opacity=".35" stroke-dasharray="3 5"/>`;
+    svg+=`<path d="${forecastPath}" fill="none" stroke="#e5bd74" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>`;
+    forecasts.forEach(d=>{svg+=`<circle cx="${xAt(d.year)}" cy="${yAt(d.value)}" r="4" fill="#e5bd74" stroke="#292619" stroke-width="1.5"><title>توقع ${d.year}: ${fmtEn(d.value,2)}${opts.suffix||'%'}</title></circle>`;});
+  }
+  svg += '</svg>';
+  container.innerHTML = svg;
+}
+
+function renderSparkline(containerId, observations) {
+  const el = $(containerId); if (!el) return; const rows = sortObs(observations).slice(-12); if (rows.length < 2) return;
+  const w=100,h=30,p=2,min=Math.min(...rows.map(x=>x.value)),max=Math.max(...rows.map(x=>x.value)),range=max-min||1;
+  const pts=rows.map((d,i)=>`${i?'L':'M'} ${p+i*(w-2*p)/(rows.length-1)} ${h-p-(d.value-min)/(range)*(h-2*p)}`).join(' ');
+  el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%"><path d="${pts}" fill="none" stroke="#67e2d2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+function renderAll() {
+  renderOverview(); renderHistory(); renderIndicators(); renderForecast(); renderPrices(); renderBasket();
+}
+
+function renderOverview() {
+  const inflation = state.data.inflation?.observations || [], cpi = state.data.cpi?.observations || [], fx = state.data.fx?.observations || [], gdp = state.data.gdp?.observations || [];
+  const latestInflation = getLatest(inflation), latestCpi = getLatest(cpi), latestFx = getLatest(fx), latestGdp = getLatest(gdp);
+  $('inflationValue').textContent = latestInflation ? `${fmt(latestInflation.value,1)}٪` : '—'; $('inflationYear').textContent = latestInflation ? `سنة ${latestInflation.year}` : 'بانتظار البيانات';
+  $('cpiValue').textContent = latestCpi ? fmt(latestCpi.value,1) : '—'; $('cpiYear').textContent = latestCpi ? `سنة ${latestCpi.year} · (2010 = 100)` : 'مؤشر (2010 = 100)';
+  $('fxValue').textContent = latestFx ? fmt(latestFx.value,2) : '—'; $('fxYear').textContent = latestFx ? `سنة ${latestFx.year} · جنيه / دولار` : 'جنيه لكل دولار';
+  $('gdpValue').textContent = latestGdp ? `${fmt(latestGdp.value,1)}٪` : '—'; $('gdpYear').textContent = latestGdp ? `سنة ${latestGdp.year}` : 'آخر سنة متاحة';
+  renderLineChart('inflationChart', inflation, { aria: 'التضخم السنوي في مصر', suffix: '%' }); renderSparkline('inflationSpark', inflation);
+  if (latestInflation) {
+    const prev = getPrevious(inflation, latestInflation.year); const change = prev ? latestInflation.value - prev.value : null;
+    const trend = change === null ? 'لا تتوفر قيمة سابقة للمقارنة' : change > 0 ? `ارتفع معدل التضخم المنشور بمقدار ${fmt(change,1)} نقطة مئوية مقارنة بسنة ${prev.year}.` : change < 0 ? `انخفض معدل التضخم بمقدار ${fmt(Math.abs(change),1)} نقطة مئوية مقارنة بسنة ${prev.year}، لكن ذلك لا يعني انخفاض الأسعار نفسها.` : `لم يتغير معدل التضخم تقريبًا مقارنة بسنة ${prev.year}.`;
+    $('inflationInsight').innerHTML = `<b>آخر قيمة منشورة: ${fmt(latestInflation.value,1)}٪ في ${latestInflation.year}</b><p>${trend}</p><p>مصدر السلسلة: World Bank — Inflation, consumer prices (annual %).</p>`;
+  }
+}
+
+function renderHistory() {
+  const inflation = sortObs(state.data.inflation?.observations || []), cpi = sortObs(state.data.cpi?.observations || []);
+  if (inflation.length) {
+    const max = inflation.reduce((a,b)=>b.value>a.value?b:a), min = inflation.reduce((a,b)=>b.value<a.value?b:a), latest = inflation[inflation.length-1], prev=getPrevious(inflation,latest.year);
+    $('maxInflation').textContent = `${fmt(max.value,1)}٪`; $('maxInflationYear').textContent = `سنة ${max.year}`;
+    $('minInflation').textContent = `${fmt(min.value,1)}٪`; $('minInflationYear').textContent = `سنة ${min.year}`;
+    $('inflationCount').textContent = fmt(inflation.length,0);
+    $('inflationDelta').textContent = prev ? `${latest.value-prev.value > 0 ? '+' : ''}${fmt(latest.value-prev.value,1)}` : '—'; $('deltaYears').textContent = prev ? `${prev.year} → ${latest.year}` : 'لا توجد مقارنة';
+  }
+  renderLineChart('historyInflationChart', inflation, { aria: 'التاريخ السنوي للتضخم', suffix: '%' });
+  renderLineChart('cpiChart', cpi, { aria: 'مؤشر أسعار المستهلك', suffix: '' });
+  const cpiMap = new Map(cpi.map(x=>[x.year,x.value]));
+  const rows = inflation.slice(-15).reverse();
+  $('historyTableBody').innerHTML = rows.length ? rows.map((d)=>{ const prev=getPrevious(inflation,d.year); const delta=prev?d.value-prev.value:null; return `<tr><td>${d.year}</td><td>${fmt(d.value,2)}٪</td><td>${cpiMap.has(d.year)?fmt(cpiMap.get(d.year),1):'—'}</td><td class="${delta===null?'neutral':delta>0?'positive':delta<0?'negative':'neutral'}">${delta===null?'—':`${delta>0?'+':''}${fmt(delta,2)} نقطة`}</td></tr>`; }).join('') : '<tr><td colspan="4" class="empty-cell">لا توجد بيانات محملة.</td></tr>';
+}
+
+function renderIndicators() {
+  const fx = state.data.fx?.observations || [], gdp = state.data.gdp?.observations || [], lending = state.data.lending?.observations || [];
+  renderLineChart('fxChart', fx, { aria: 'سعر الصرف الرسمي التاريخي', suffix: ' جنيه لكل دولار', height: 285, digits: 2 });
+  renderLineChart('gdpChart', gdp, { aria: 'نمو الناتج المحلي', suffix: '%', height: 260 });
+  renderLineChart('rateChart', lending, { aria: 'سعر الفائدة على الإقراض', suffix: '%', height: 260 });
+  const tbody = $('indicatorsTableBody');
+  const rows = Object.entries(INDICATORS).map(([key,def])=>{const data=state.data[key]?.observations||[];const latest=getLatest(data);return latest?`<tr><td>${esc(def.label)}</td><td>${fmt(latest.value,2)}${def.unit==='%'?'٪':''}</td><td>${latest.year}</td><td>${esc(def.unit)}</td></tr>`:null;}).filter(Boolean);
+  tbody.innerHTML = rows.length ? rows.join('') : '<tr><td colspan="4" class="empty-cell">لا توجد بيانات محملة.</td></tr>';
+}
+
+function renderForecast() {
+  const observations = state.data.inflation?.observations || [];
+  const result = forecastSeries(observations, 3);
+  if (result.error) {
+    $('forecastModelName').textContent = 'البيانات غير كافية'; $('forecastModelDescription').textContent = result.error;
+    $('forecastMae').textContent = '—'; $('forecastTestCount').textContent = '0';
+    $('forecastCards').innerHTML = '<article class="metric-card"><div class="metric-top"><span class="metric-label">التوقعات غير متاحة</span><span class="metric-icon">!</span></div><div class="metric-note">يلزم توفر عدد كافٍ من القيم السنوية.</div></article>';
+    renderLineChart('forecastChart', observations, { aria: 'التضخم التاريخي دون توقع' }); return;
+  }
+  $('forecastModelName').textContent = modelLabel(result.model);
+  $('forecastModelDescription').textContent = `تم اختيار النموذج الأقل في متوسط الخطأ المطلق للتوقع لسنة واحدة ضمن اختبار رجعي مبسط. آخر مشاهدة فعلية: ${result.latestYear}.`;
+  $('forecastMae').textContent = result.backtest.mae === null ? '—' : fmt(result.backtest.mae,2);
+  $('forecastTestCount').textContent = fmt(result.backtest.testCount,0);
+  $('forecastBacktestNote').textContent = `تمت مقارنة نماذج بسيطة على آخر ${result.backtest.testCount} مشاهدة اختبار تاريخية؛ الخطأ محسوب بالنقطة المئوية. هذا الاختبار لا يضمن الأداء المستقبلي ولا يقيس أثر أحداث غير موجودة في السلسلة.`;
+  $('forecastCards').innerHTML = result.forecasts.map((f,i)=>`<article class="metric-card"><div class="metric-top"><span class="metric-label">توقع ${i===0?'السنة القادمة':i===1?'بعد سنتين':'بعد 3 سنوات'}</span><span class="metric-icon">↗</span></div><div class="metric-value">${fmt(f.value,1)}٪</div><div class="metric-foot"><span>السنة ${f.year}</span><span class="metric-tag">نموذج تجريبي</span></div><div class="metric-note">ليس رقمًا رسميًا منشورًا</div></article>`).join('');
+  renderLineChart('forecastChart', observations, { aria: 'التضخم التاريخي والتوقع السنوي', suffix: '%', forecasts: result.forecasts, height: 315 });
+}
+
+function switchView(view) {
+  document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === `view-${view}`));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === view));
+  const labels = {overview:'نظرة عامة',history:'تاريخ التضخم',indicators:'المؤشرات الاقتصادية',prices:'أسعار السلع',basket:'سلة مشترياتك',forecast:'التوقعات',sources:'المصادر والمنهجية'};
+  $('pageCrumb').textContent = labels[view] || 'نظرة عامة';
+  $('sidebar').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (view === 'indicators') renderIndicators();
+  if (view === 'prices') renderPrices();
+  if (view === 'basket') renderBasket();
+  if (view === 'forecast') renderForecast();
+}
+
+function priceKey(row) { return [String(row.name||'').trim().toLocaleLowerCase(),String(row.unit||'').trim().toLocaleLowerCase(),String(row.location||'').trim().toLocaleLowerCase()].join('||'); }
+function priceHistoryFor(key) { return state.prices.filter(p=>priceKey(p)===key).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)) || (b.createdAt||0)-(a.createdAt||0)); }
+function latestPriceRows() { const groups = new Map(); for (const row of state.prices.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)) || (a.createdAt||0)-(b.createdAt||0))) groups.set(priceKey(row), row); return [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name,'ar')); }
+function getLatestPrice(key) { return priceHistoryFor(key)[0] || null; }
+function getPreviousPrice(key, beforeRow) { return priceHistoryFor(key).find(p=>p.id!==beforeRow?.id && (String(p.date)<String(beforeRow?.date) || (String(p.date)===String(beforeRow?.date) && (p.createdAt||0)<(beforeRow?.createdAt||0)))) || null; }
+function priceDiff(row, previous) { if (!previous || !Number.isFinite(Number(previous.price)) || Number(previous.price)===0) return null; return (Number(row.price)/Number(previous.price)-1)*100; }
+function renderPrices() {
+  $('priceRecordCount').textContent = fmt(state.prices.length,0);
+  const unique = new Set(state.prices.map(priceKey)); $('priceProductCount').textContent = fmt(unique.size,0);
+  const latestDate = state.prices.map(p=>p.date).filter(Boolean).sort().at(-1); $('priceLatestDate').textContent = latestDate || '—';
+  const rows = state.prices.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)) || (b.createdAt||0)-(a.createdAt||0));
+  $('priceTableBody').innerHTML = rows.length ? rows.map(row=>{const prev=getPreviousPrice(priceKey(row),row);const diff=priceDiff(row,prev);return `<tr><td>${esc(row.date)}</td><td>${esc(row.name)}<small class="table-secondary">${esc(row.category||'')}</small></td><td>${esc(row.location||'—')}</td><td>${fmt(row.price,2)} ج.م</td><td>${esc(row.unit)}</td><td class="${diff===null?'neutral':diff>0?'positive':diff<0?'negative':'neutral'}">${diff===null?'—':`${diff>0?'+':''}${fmt(diff,1)}٪`}</td><td>${esc(row.source||'—')}</td><td><button class="tiny-button" data-delete-price="${esc(row.id)}" aria-label="حذف السجل">حذف</button></td></tr>`;}).join('') : '<tr><td colspan="8" class="empty-cell">لا توجد سجلات حتى الآن. أضف أول سعر من النموذج.</td></tr>';
+  renderBasketOptions();
+}
+
+function currentLatestPriceList() { return latestPriceRows().filter(p=>Number.isFinite(Number(p.price))); }
+function renderBasketOptions() {
+  const select = $('basketProduct'); if (!select) return;
+  const latest = currentLatestPriceList(); const currentValue = select.value;
+  select.innerHTML = latest.length ? '<option value="">اختر سلعة</option>' + latest.map(row=>`<option value="${esc(priceKey(row))}">${esc(row.name)} — ${fmt(row.price,2)} ج.م / ${esc(row.unit)}${row.location?` (${esc(row.location)})`:''}</option>`).join('') : '<option value="">لا توجد أسعار مسجلة بعد</option>';
+  if (latest.some(r=>priceKey(r)===currentValue)) select.value=currentValue;
+}
+
+function basketCalculation() {
+  const latestByKey = new Map(currentLatestPriceList().map(p=>[priceKey(p),p]));
+  let current = 0, previous = 0, previousComplete = true;
+  const lines = state.basket.map(item=>{
+    const latest = latestByKey.get(item.key) || null;
+    const previousRow = latest ? getPreviousPrice(item.key, latest) : null;
+    const quantity = Number(item.quantity);
+    const currentCost = latest && Number.isFinite(quantity) ? Number(latest.price)*quantity : null;
+    const previousCost = previousRow && Number.isFinite(quantity) ? Number(previousRow.price)*quantity : null;
+    if (currentCost !== null) current += currentCost;
+    if (previousCost !== null) previous += previousCost; else previousComplete = false;
+    return {...item, latest, previousRow, currentCost, previousCost};
+  });
+  return {lines,current,previous,previousComplete};
+}
+function renderBasket() {
+  renderBasketOptions();
+  const calc = basketCalculation();
+  $('basketCurrentTotal').textContent = calc.lines.length && calc.lines.every(l=>l.currentCost!==null) ? `${fmt(calc.current,2)} ج.م` : calc.lines.length ? 'بيانات ناقصة' : '—';
+  $('basketPreviousTotal').textContent = calc.lines.length && calc.previousComplete ? `${fmt(calc.previous,2)} ج.م` : '—';
+  const change = calc.previousComplete && calc.previous !== 0 ? percentChange(calc.previous,calc.current) : null;
+  $('basketChange').textContent = change===null ? '—' : `${change>0?'+':''}${fmt(change,1)}٪`;
+  $('basketChange').className = change===null?'':change>0?'positive':change<0?'negative':'neutral';
+  $('basketProductTotalCaption').textContent = calc.lines.length ? `${calc.lines.length} عنصر في السلة` : 'أضف سلعًا من سجل أسعارك';
+  $('basketTableBody').innerHTML = calc.lines.length ? calc.lines.map(line=>`<tr><td>${esc(line.latest?.name || line.key.split('||')[0])}<small class="table-secondary">${esc(line.latest?.unit||'')}</small></td><td><input class="quantity-edit" type="number" min="0.01" step="0.01" value="${esc(line.quantity)}" data-basket-qty="${esc(line.key)}" aria-label="تعديل الكمية"></td><td>${line.latest?`${fmt(line.latest.price,2)} ج.م`:'لا يوجد سعر'}</td><td>${line.currentCost!==null?`${fmt(line.currentCost,2)} ج.م`:'—'}</td><td>${line.previousCost!==null?`${fmt(line.previousCost,2)} ج.م`:'—'}</td><td><button class="tiny-button" data-remove-basket="${esc(line.key)}">حذف</button></td></tr>`).join('') : '<tr><td colspan="6" class="empty-cell">السلة فارغة حاليًا.</td></tr>';
+}
+
+function downloadFile(filename, content, type='text/csv;charset=utf-8;') {
+  const blob = new Blob(['\ufeff',content],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function csvCell(value) { const s=String(value??''); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; }
+function parseCsv(text) {
+  const rows=[];let row=[],cell='',quoted=false;
+  for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}else{if(c==='"')quoted=true;else if(c===','){row.push(cell);cell='';}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell='';}else cell+=c;}}
+  if(cell.length||row.length){row.push(cell.replace(/\r$/,''));rows.push(row);}return rows.filter(r=>r.some(x=>String(x).trim()!==''));
+}
+function downloadPriceCsv() {
+  const headers=['date','name','category','price','unit','location','source'];
+  const rows=state.prices.map(p=>[p.date,p.name,p.category,p.price,p.unit,p.location,p.source]);
+  downloadFile('egypt-product-prices.csv',[headers,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'));
+}
+
+let deferredInstallPrompt = null;
+function setupInstallButton() {
+  const button = $('installBtn');
+  if (!button) return;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    button.textContent = '＋ تثبيت التطبيق';
+  });
+  button.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch {}
+      deferredInstallPrompt = null;
+      return;
+    }
+    if (isIOS) {
+      showToast('على iPhone: افتح زر المشاركة في Safari ثم اختر «إضافة إلى الشاشة الرئيسية».');
+    } else {
+      showToast('من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');
+    }
+  });
+  window.addEventListener('appinstalled', () => {
+    button.textContent = 'تم تثبيت التطبيق';
+    showToast('تم تثبيت مؤشر مصر على جهازك.');
+  });
+}
+
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      showToast('تعذر تفعيل وضع التطبيق دون اتصال. تأكد من فتحه عبر رابط HTTPS.');
+    });
+  });
+}
+
+function init() {
+  setupInstallButton();
+  registerServiceWorker();
+  const cache=loadDataCache(); if (cache?.data && Object.keys(state.data).length) { renderAll(); setConnection('loading','يتم التحقق من أحدث البيانات...'); if (cache.savedAt) $('lastUpdated').textContent=`بيانات مخزنة: ${new Date(cache.savedAt).toLocaleDateString('ar-EG')}`; }
+  const today = new Date(); $('productDate').value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>switchView(btn.dataset.view)));
+  document.querySelectorAll('[data-goto]').forEach(btn=>btn.addEventListener('click',()=>switchView(btn.dataset.goto)));
+  $('refreshBtn').addEventListener('click',()=>refreshData(true));
+  $('mobileMenu').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+  $('priceForm').addEventListener('submit',event=>{
+    event.preventDefault();const name=$('productName').value.trim(),price=Number($('productPrice').value),unit=$('productUnit').value.trim();
+    if(!name||!unit||!Number.isFinite(price)||price<=0){showToast('أدخل اسم السلعة وسعرًا موجبًا ووحدة واضحة.',true);return;}
+    state.prices.push({id:`p_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,name,category:$('productCategory').value,price,unit,location:$('productLocation').value.trim(),date:$('productDate').value,source:$('productSource').value.trim(),createdAt:Date.now()});
+    saveLocal(PRICE_KEY,state.prices);renderPrices();renderBasket();$('productName').value='';$('productPrice').value='';$('productUnit').value='';$('productSource').value='';showToast('تم حفظ السعر على هذا المتصفح.');
+  });
+  $('priceTableBody').addEventListener('click',event=>{const btn=event.target.closest('[data-delete-price]');if(!btn)return;state.prices=state.prices.filter(p=>p.id!==btn.dataset.deletePrice);saveLocal(PRICE_KEY,state.prices);renderPrices();renderBasket();showToast('تم حذف سجل السعر.');});
+  $('clearPricesBtn').addEventListener('click',()=>{if(!state.prices.length)return; if(confirm('هل تريد مسح كل سجلات الأسعار المحفوظة في هذا المتصفح؟ لا يمكن التراجع عن هذا الإجراء.')){state.prices=[];saveLocal(PRICE_KEY,state.prices);renderPrices();renderBasket();showToast('تم مسح سجلات الأسعار.');}});
+  $('exportPricesCsv').addEventListener('click',downloadPriceCsv);
+  $('downloadPriceTemplate').addEventListener('click',()=>downloadFile('price-import-template.csv','date,name,category,price,unit,location,source\r\n'));
+  $('importPricesFile').addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;try{const rows=parseCsv(await file.text());if(!rows.length)throw new Error('الملف فارغ');const headers=rows[0].map(h=>h.trim().toLowerCase());const get=(r,key)=>r[headers.indexOf(key)]??'';const required=['date','name','price','unit'];if(required.some(h=>!headers.includes(h)))throw new Error('يجب أن يحتوي CSV على الأعمدة: date,name,price,unit');const records=rows.slice(1).map(r=>({id:`p_${Date.now()}_${Math.random().toString(36).slice(2,8)}`,date:get(r,'date').trim(),name:get(r,'name').trim(),category:get(r,'category').trim()||'أخرى',price:Number(get(r,'price')),unit:get(r,'unit').trim(),location:get(r,'location').trim(),source:get(r,'source').trim(),createdAt:Date.now()})).filter(p=>p.date&&p.name&&p.unit&&Number.isFinite(p.price)&&p.price>0);if(!records.length)throw new Error('لم يتم العثور على سجلات صالحة');state.prices.push(...records);saveLocal(PRICE_KEY,state.prices);renderPrices();renderBasket();showToast(`تم استيراد ${records.length} سجل سعر.`);}catch(err){showToast(err.message||'تعذر استيراد الملف.',true);}finally{event.target.value='';}});
+  $('basketForm').addEventListener('submit',event=>{event.preventDefault();const key=$('basketProduct').value,quantity=Number($('basketQuantity').value);if(!key||!Number.isFinite(quantity)||quantity<=0){showToast('اختر سلعة وأدخل كمية صحيحة.',true);return;}const existing=state.basket.find(x=>x.key===key);if(existing)existing.quantity+=quantity;else state.basket.push({key,quantity});saveLocal(BASKET_KEY,state.basket);renderBasket();showToast('تمت إضافة السلعة إلى السلة.');});
+  $('basketTableBody').addEventListener('click',event=>{const btn=event.target.closest('[data-remove-basket]');if(!btn)return;state.basket=state.basket.filter(b=>b.key!==btn.dataset.removeBasket);saveLocal(BASKET_KEY,state.basket);renderBasket();});
+  $('basketTableBody').addEventListener('change',event=>{const input=event.target.closest('[data-basket-qty]');if(!input)return;const quantity=Number(input.value);if(!Number.isFinite(quantity)||quantity<=0){showToast('الكمية يجب أن تكون أكبر من صفر.',true);renderBasket();return;}const item=state.basket.find(b=>b.key===input.dataset.basketQty);if(item)item.quantity=quantity;saveLocal(BASKET_KEY,state.basket);renderBasket();});
+  $('clearBasketBtn').addEventListener('click',()=>{state.basket=[];saveLocal(BASKET_KEY,state.basket);renderBasket();showToast('تم تفريغ السلة.');});
+  $('exportInflationCsv').addEventListener('click',()=>{const inf=state.data.inflation?.observations||[],cpi=new Map((state.data.cpi?.observations||[]).map(x=>[x.year,x.value]));if(!inf.length){showToast('لا توجد بيانات اقتصادية لتصديرها.',true);return;}const rows=[['year','annual_inflation_percent','consumer_price_index'],...inf.map(x=>[x.year,x.value,cpi.get(x.year)??''])];downloadFile('egypt-inflation-world-bank.csv',rows.map(r=>r.map(csvCell).join(',')).join('\r\n'));});
+  $('recalculateForecast').addEventListener('click',()=>{renderForecast();showToast('تم إعادة حساب التوقع بناءً على البيانات الحالية.');});
+  window.addEventListener('resize',()=>{clearTimeout(state.chartResizeTimer);state.chartResizeTimer=setTimeout(()=>{if(state.data.inflation)renderAll();},180);});
+  renderPrices();renderBasket();
+  refreshData(false);
+}
+
+init();
+
+  </script>
+</body>
+</html>
